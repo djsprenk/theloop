@@ -1709,3 +1709,12 @@ section {
     transform: none;
   }
 }
+
+/* ============================================================
+   Enrollment state
+   ============================================================ */
+
+/* .btn sets its own display value, which would otherwise override [hidden] */
+[data-enrollment][hidden] {
+  display: none;
+}

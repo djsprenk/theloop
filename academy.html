@@ -67,6 +67,7 @@
           </ul>
           <div class="nav-cta-mobile">
             <a
+              data-enrollment="closed"
               href="https://theloopacademy.zite.so/waitlist"
               class="btn btn-primary"
               target="_blank"
@@ -75,16 +76,39 @@
               <span class="cta-text">Notify me →</span>
               <span class="sr-only">(opens in new tab)</span>
             </a>
+            <a
+              data-enrollment="open"
+              hidden
+              href="https://theloopacademy.zite.so/register"
+              class="btn btn-primary"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="cta-text">Register now →</span>
+              <span class="sr-only">(opens in new tab)</span>
+            </a>
           </div>
         </div>
         <div class="nav-cta">
           <a
+            data-enrollment="closed"
             href="https://theloopacademy.zite.so/waitlist"
             class="btn btn-primary"
             target="_blank"
             rel="noopener"
           >
             <span class="cta-text">Notify me →</span>
+            <span class="sr-only">(opens in new tab)</span>
+          </a>
+          <a
+            data-enrollment="open"
+            hidden
+            href="https://theloopacademy.zite.so/register"
+            class="btn btn-primary"
+            target="_blank"
+            rel="noopener"
+          >
+            <span class="cta-text">Register now →</span>
             <span class="sr-only">(opens in new tab)</span>
           </a>
         </div>
@@ -878,17 +902,32 @@
                 people who want to actively learn with, and from, a dedicated group — with
                 individual feedback and guidance every step of the way.
               </p>
-              <p class="hero-note">
+              <p class="hero-note" data-enrollment="open" hidden>
+                Registration for the next cohort is open now. Spots are limited!
+              </p>
+              <p class="hero-note" data-enrollment="closed">
                 Current cohort is full &mdash; Next cohort opens in January 2027. Click below to
                 hear about it first!
               </p>
               <a
+                data-enrollment="closed"
                 href="https://theloopacademy.zite.so/waitlist"
                 class="btn btn-primary pricing-cta"
                 target="_blank"
                 rel="noopener"
               >
                 Notify me →
+                <span class="sr-only">(opens in new tab)</span>
+              </a>
+              <a
+                data-enrollment="open"
+                hidden
+                href="https://theloopacademy.zite.so/register"
+                class="btn btn-primary pricing-cta"
+                target="_blank"
+                rel="noopener"
+              >
+                Register now →
                 <span class="sr-only">(opens in new tab)</span>
               </a>
             </div>
@@ -918,11 +957,20 @@
               financially, we keep a few spots open in every cohort at a reduced price.
               <br />
               <br />
-              Scholarship applications open with each cohort.
-              <a href="https://theloopacademy.zite.so/waitlist" target="_blank" rel="noopener">
-                Get notified about the next cohort →
-                <span class="sr-only">(opens in new tab)</span>
-              </a>
+              <span data-enrollment="closed">
+                Scholarship applications open with each cohort.
+                <a href="https://theloopacademy.zite.so/waitlist" target="_blank" rel="noopener">
+                  Get notified about the next cohort →
+                  <span class="sr-only">(opens in new tab)</span>
+                </a>
+              </span>
+              <span data-enrollment="open" hidden>
+                Scholarship applications are open now.
+                <a href="https://theloopacademy.zite.so/scholarship" target="_blank" rel="noopener">
+                  Apply for a scholarship →
+                  <span class="sr-only">(opens in new tab)</span>
+                </a>
+              </span>
             </p>
           </div>
         </div>
@@ -940,9 +988,17 @@
           <div class="faq-list">
             <details class="faq-item">
               <summary class="faq-question">How do I register?</summary>
-              <p class="faq-answer">
+              <p class="faq-answer" data-enrollment="closed">
                 Cohort 1 is already full. Cohort 2 is opening January 2027 — sign up for our mailing
                 list and we'll email you the moment registration is confirmed.
+              </p>
+              <p class="faq-answer" data-enrollment="open" hidden>
+                Registration for Cohort 2 is open.
+                <a href="https://theloopacademy.zite.so/register" target="_blank" rel="noopener">
+                  Register here
+                  <span class="sr-only">(opens in new tab)</span>
+                </a>
+                . Spots are limited.
               </p>
             </details>
 
@@ -1070,6 +1126,27 @@
           toggle.setAttribute("aria-expanded", "false");
         });
       });
+
+      // Enrollment opens January 5, 2027 at 17:00 UTC. Until then the page shows the
+      // data-enrollment="closed" elements; after that, the "open" ones.
+      // Add ?preview=open to the URL to check the open state early.
+      (function () {
+        var opensAt = Date.parse("2027-01-05T17:00:00Z");
+        var preview = new URLSearchParams(location.search).get("preview") === "open";
+        var timer;
+
+        function check() {
+          if (!preview && Date.now() < opensAt) return;
+          document.querySelectorAll("[data-enrollment]").forEach(function (el) {
+            el.hidden = el.dataset.enrollment !== "open";
+          });
+          clearInterval(timer);
+        }
+
+        // Re-check every second so tabs that are already open switch over too
+        timer = setInterval(check, 1000);
+        check();
+      })();
 
       // Exclusive accordion — only one item open at a time
       function makeExclusive(selector) {
