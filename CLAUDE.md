@@ -46,7 +46,7 @@ To add a new icon, add a `<symbol id="name" viewBox="...">` to the sprite file.
 
 **Accordions** (FAQ, curriculum) use native `<details>/<summary>` — no JS required. The open/close chevron is a CSS `::after` pseudo-element that rotates on `[open]`.
 
-**Enrollment switch** on `academy.html`: elements marked `data-enrollment="closed"` are swapped for those marked `data-enrollment="open"` (which start `hidden`) at `2027-01-05T17:00:00Z`. The time is set in the inline script; `?preview=open` shows the open state early.
+**Enrollment switch** on `academy.html`: elements marked `data-enrollment="closed"` are swapped for those marked `data-enrollment="open"` (which start `hidden`) at `2027-01-05T17:00:00Z`. The hero countdown is one of the `closed` elements and counts down to the same time. The time is set in the inline script; `?preview=open` shows the open state early.
 
 ## Formatting
 

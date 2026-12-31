@@ -1077,7 +1077,8 @@ section {
   flex-direction: column;
   align-items: center;
   gap: var(--space-3);
-  margin-top: var(--space-12);
+  /* Matches .hero-title's 1em bottom margin so the headline is evenly spaced */
+  margin-bottom: var(--text-hero);
   padding: var(--space-8) var(--space-12);
   border: 1px solid color-mix(in srgb, var(--sand) 40%, transparent);
   border-radius: var(--radius-lg);

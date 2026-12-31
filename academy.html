@@ -122,6 +122,31 @@
       <section class="hero academy-hero" id="top">
         <div class="container">
           <p class="hero-eyebrow">The Loop Academy</p>
+          <div class="countdown-block" data-enrollment="closed">
+            <p class="countdown-date" id="cd-opens"></p>
+            <div class="countdown-timer" role="timer" aria-label="Time until enrollment opens">
+              <div class="countdown-unit">
+                <span class="countdown-number" id="cd-days">--</span>
+                <span class="countdown-label">Days</span>
+              </div>
+              <div class="countdown-sep" aria-hidden="true">:</div>
+              <div class="countdown-unit">
+                <span class="countdown-number" id="cd-hours">--</span>
+                <span class="countdown-label">Hours</span>
+              </div>
+              <div class="countdown-sep" aria-hidden="true">:</div>
+              <div class="countdown-unit">
+                <span class="countdown-number" id="cd-minutes">--</span>
+                <span class="countdown-label">Minutes</span>
+              </div>
+              <div class="countdown-sep" aria-hidden="true">:</div>
+              <div class="countdown-unit">
+                <span class="countdown-number" id="cd-seconds">--</span>
+                <span class="countdown-label">Seconds</span>
+              </div>
+            </div>
+          </div>
+
           <h1 class="hero-title">Learn to DJ Brazilian Zouk. Properly.</h1>
           <p class="hero-subtitle">
             From the music you love to the floor you're moving. From where you are now to performing
@@ -1135,15 +1160,45 @@
         var preview = new URLSearchParams(location.search).get("preview") === "open";
         var timer;
 
+        document.getElementById("cd-opens").textContent =
+          "Next cohort opens " +
+          new Date(opensAt).toLocaleDateString(undefined, {
+            month: "long",
+            day: "numeric",
+            year: "numeric",
+            hour: "numeric",
+            minute: "2-digit",
+            timeZoneName: "short",
+          });
+
+        function updateCountdown(diff) {
+          var parts = {
+            days: Math.floor(diff / 86400000),
+            hours: Math.floor((diff % 86400000) / 3600000),
+            minutes: Math.floor((diff % 3600000) / 60000),
+            seconds: Math.floor((diff % 60000) / 1000),
+          };
+          Object.keys(parts).forEach(function (unit) {
+            document.getElementById("cd-" + unit).textContent = String(parts[unit]).padStart(
+              2,
+              "0"
+            );
+          });
+        }
+
         function check() {
-          if (!preview && Date.now() < opensAt) return;
+          var diff = opensAt - Date.now();
+          if (!preview && diff > 0) {
+            updateCountdown(diff);
+            return;
+          }
           document.querySelectorAll("[data-enrollment]").forEach(function (el) {
             el.hidden = el.dataset.enrollment !== "open";
           });
           clearInterval(timer);
         }
 
-        // Re-check every second so tabs that are already open switch over too
+        // Re-check every second to tick the countdown and switch over tabs that are already open
         timer = setInterval(check, 1000);
         check();
       })();
